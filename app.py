@@ -349,4 +349,4 @@ map_html = build_map_html(
     center_lat, center_lng, zoom_level, show_heatmap, top_pct,
     show_boundary, coverage_radius, search_lat, search_lng, radius_km, address or searched_address or ""
 )
-components.html(map_html, height=650)
+components.html(map_html, height=950)
