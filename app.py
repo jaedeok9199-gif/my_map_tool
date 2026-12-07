@@ -14,7 +14,6 @@ st.set_page_config(page_title="신규 업체 입점 검토 시스템", page_icon
 st.markdown("""
 <style>
     .stApp { background-color: #F9FAFB; font-family: 'Pretendard', sans-serif; }
-    #MainMenu, header, footer {visibility: hidden;}
     h1 { font-weight: 800; color: #111827; letter-spacing: -0.5px; margin-bottom: 0rem; }
     .st-emotion-cache-16idsys p { color: #6B7280; font-size: 1.1rem; margin-top: 0.5rem; }
     .stButton>button { width: 100%; border-radius: 8px; font-weight: 600; background-color: #2563EB; color: white; border: none; padding: 0.6rem 1rem; transition: all 0.2s; }
@@ -57,9 +56,15 @@ def load_stores():
                 continue
 
     if not df.empty:
-        col_map = {'업체코드': 'code', '업체명': 'name', '위도': 'lat', '경도': 'lng',
-                   '월평균 예약 수': 'avg_monthly_reservations', '월평균예약수': 'avg_monthly_reservations',
-                   '재구매율': 'repurchase_rate'}
+        col_map = {
+            '업체코드': 'code',
+            '업체명': 'name',
+            '위도': 'lat',
+            '경도': 'lng',
+            '월평균 예약 수': 'avg_monthly_reservations',
+            '월평균예약수': 'avg_monthly_reservations',
+            '재구매율': 'repurchase_rate'
+        }
         df = df.rename(columns=col_map)
         df['lat'] = pd.to_numeric(df.get('lat', []), errors='coerce')
         df['lng'] = pd.to_numeric(df.get('lng', []), errors='coerce')
@@ -69,10 +74,12 @@ def load_stores():
         df['name'] = df.get('name', '없음').fillna('없음').astype(str)
         df['avg_monthly_reservations'] = pd.to_numeric(
             df.get('avg_monthly_reservations', 0).astype(str).str.replace(r'[^0-9.]', '', regex=True),
-            errors='coerce').fillna(0)
+            errors='coerce'
+        ).fillna(0)
         df['repurchase_rate'] = pd.to_numeric(
             df.get('repurchase_rate', 0).astype(str).str.replace(r'[^0-9.]', '', regex=True),
-            errors='coerce').fillna(0)
+            errors='coerce'
+        ).fillna(0)
 
     return df
 
